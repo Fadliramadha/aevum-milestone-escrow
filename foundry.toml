@@ -1,0 +1,18 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+
+# Deploy script writes deployments/aevum-testnet.json via vm.writeFile;
+# without this, forge script reverts at the last step (found 2026-11-30
+# in local anvil dry-run; on-chain txs would already be broadcast).
+fs_permissions = [{ access = "read-write", path = "./deployments" }]
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
+
+[rpc_endpoints]
+aevum = "https://rpc-test.qday.info"

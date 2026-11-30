@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MilestoneEscrow — tUSD8 on Aevum Testnet</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.5}
+  input,button{font-size:15px;padding:8px;margin:4px 0;width:100%;box-sizing:border-box}
+  button{cursor:pointer;background:#111;color:#fff;border:0;border-radius:6px}
+  button:disabled{opacity:.5}
+  .card{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+  .mono{font-family:monospace;word-break:break-all;font-size:13px}
+  #log{white-space:pre-wrap;background:#f6f6f6;padding:10px;border-radius:6px;font-size:13px;min-height:60px}
+  small{color:#666}
+</style>
+</head>
+<body>
+<h1>MilestoneEscrow — tUSD8</h1>
+<p>Milestone-based stablecoin escrow on <b>QDay Aevum Testnet</b> (chain 44005).
+Payer locks tUSD8 &rarr; worker submits &rarr; payer / scoped agent approves &rarr;
+funds release after the dispute window. Full flow + code:
+<a href="https://github.com/zvnsagara/aevum-milestone-escrow">GitHub repo</a> (update after publish).</p>
+
+<div class="card">
+  <h3>1. Connect</h3>
+  <button id="connect">Connect MetaMask (Aevum 44005)</button>
+  <p id="account" class="mono"></p>
+  <p>Escrow contract: <input id="escrowAddr" placeholder="0x... MilestoneEscrow address after deploy"></p>
+  <p>tUSD8: <span class="mono">0x456569838f1d43009A91ebA4263147Afd7233483</span>
+    (<a href="https://explorer-test.qday.info/token/0x456569838f1d43009A91ebA4263147Afd7233483" target="_blank" rel="noopener">explorer</a>)</p>
+  <button id="refresh">Refresh balances</button>
+  <p id="balances" class="mono"></p>
+</div>
+
+<div class="card">
+  <h3>2. Create job (payer)</h3>
+  <small>Amounts in tUSD8 (6 decimals). Comma-separated milestones, e.g. <span class="mono">100,50</span>.
+  Agent = optional address allowed to approve within cap + expiry (scoped session-key style). Leave empty for no agent.</small>
+  <input id="worker" placeholder="Worker address 0x...">
+  <input id="arbiter" placeholder="Arbiter address 0x...">
+  <input id="amounts" placeholder="Milestone amounts, e.g. 100,50">
+  <input id="agent" placeholder="Agent address (optional)">
+  <input id="agentCap" placeholder="Agent cap in tUSD8, e.g. 150">
+  <input id="disputeHours" placeholder="Dispute window in hours, e.g. 24" value="24">
+  <button id="create">Approve tUSD8 + Create job</button>
+  <p id="jobOut" class="mono"></p>
+</div>
+
+<div class="card">
+  <h3>3. Work the job</h3>
+  <input id="jobId" placeholder="Job ID (number)">
+  <input id="mIdx" placeholder="Milestone index (0-based)" value="0">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <button id="submit">Submit (worker)</button>
+    <button id="approve">Approve (payer/agent)</button>
+    <button id="release">Release (anyone, after window)</button>
+    <button id="dispute">Dispute (payer, in window)</button>
+    <button id="resolvePay">Resolve: pay worker (arbiter)</button>
+    <button id="resolveRefund">Resolve: refund payer (arbiter)</button>
+    <button id="cancel">Cancel job (payer)</button>
+    <button id="revoke">Revoke agent (payer)</button>
+  </div>
+  <button id="view">View job / milestones</button>
+  <p id="jobView" class="mono"></p>
+</div>
+
+<div class="card"><h3>Log</h3><div id="log">Ready. Every transaction links to the Aevum explorer below.</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const TUSD8 = "0x456569838f1d43009A91ebA4263147Afd7233483";
+const RPC = "https://rpc-test.qday.info";
+const EXPLORER = "https://explorer-test.qday.info";
+const CHAIN_ID = 44005;
+const ERC20_ABI = ["function approve(address spender,uint256 amount) returns (bool)","function balanceOf(address) view returns (uint256)","function decimals() view returns (uint8)","function allowance(address owner,address spender) view returns (uint256)"];
+const ESCROW_ABI = [
+  "function createJob(address worker,address arbiter,uint256[] amounts,uint256[] deadlines,address agent,uint256 agentCap,uint256 agentExpiry,uint256 disputeWindow) returns (uint256)",
+  "function submitMilestone(uint256 jobId,uint256 index)",
+  "function approveMilestone(uint256 jobId,uint256 index)",
+  "function releaseMilestone(uint256 jobId,uint256 index)",
+  "function disputeMilestone(uint256 jobId,uint256 index)",
+  "function resolveDispute(uint256 jobId,uint256 index,bool payWorker)",
+  "function refundMilestone(uint256 jobId,uint256 index)",
+  "function cancelJob(uint256 jobId)",
+  "function revokeAgent(uint256 jobId)",
+  "function getMilestones(uint256 jobId) view returns (tuple(uint256 amount,uint256 deadline,uint8 status,uint256 approvedAt)[])",
+  "function jobs(uint256) view returns (address payer,address worker,address arbiter,address agent,uint256 agentCap,uint256 agentExpiry,uint256 agentApproved,bool agentRevoked,uint256 disputeWindow,uint256 totalDeposited,uint256 totalReleased,uint256 totalRefunded,bool cancelled)",
+  "function nextJobId() view returns (uint256)"
+];
+const STATUS = ["Pending","Submitted","Approved","Released","Disputed","Refunded"];
+let provider, signer, account;
+const $ = id => document.getElementById(id);
+function log(m){ $("log").textContent += "\n" + m; }
+function txLink(h){ return EXPLORER + "/tx/" + h; }
+async function send(fn, label){
+  try{
+    const tx = await fn();
+    log(label + " sent: " + txLink(tx.hash));
+    const rc = await tx.wait();
+    log(label + " confirmed in block " + rc.blockNumber + " (status " + rc.status + ")");
+    return rc;
+  }catch(e){ log(label + " FAILED: " + (e.reason || e.message || e)); }
+}
+async function escrow(){
+  const a = $("escrowAddr").value.trim();
+  if(!a) throw new Error("Fill in the escrow contract address first.");
+  return new ethers.Contract(a, ESCROW_ABI, signer);
+}
+$("connect").onclick = async () => {
+  if(!window.ethereum) return log("No MetaMask / injected wallet found.");
+  provider = new ethers.BrowserProvider(window.ethereum);
+  await provider.send("eth_requestAccounts", []);
+  const net = await provider.getNetwork();
+  if(Number(net.chainId) !== CHAIN_ID){
+    try{
+      await window.ethereum.request({method:"wallet_switchEthereumChain", params:[{chainId:"0xABE5"}]});
+    }catch(e){
+      await window.ethereum.request({method:"wallet_addEthereumChain", params:[{chainId:"0xABE5", chainName:"QDay Aevum", nativeCurrency:{name:"QDAY",symbol:"tQDAY",decimals:18}, rpcUrls:[RPC], blockExplorerUrls:[EXPLORER]}]});
+    }
+    provider = new ethers.BrowserProvider(window.ethereum);
+  }
+  signer = await provider.getSigner();
+  account = await signer.getAddress();
+  $("account").textContent = "Connected: " + account;
+  log("Connected " + account);
+};
+$("refresh").onclick = async () => {
+  const p = provider || new ethers.JsonRpcProvider(RPC);
+  const who = account || $("worker").value.trim();
+  if(!who) return log("Connect first (or enter an address in the worker field).");
+  const t = new ethers.Contract(TUSD8, ERC20_ABI, p);
+  const [bal, dec] = await Promise.all([t.balanceOf(who), t.decimals()]);
+  const gas = await p.getBalance(who);
+  $("balances").textContent = "tUSD8: " + ethers.formatUnits(bal, dec) + " | tQDAY (gas): " + ethers.formatEther(gas);
+};
+$("create").onclick = async () => {
+  try{
+    const amounts = $("amounts").value.split(",").map(s => ethers.parseUnits(s.trim(), 6));
+    const total = amounts.reduce((a,b)=>a+b, 0n);
+    const deadlines = amounts.map(() => Math.floor(Date.now()/1000) + 7*24*3600);
+    const agent = $("agent").value.trim() || ethers.ZeroAddress;
+    const cap = $("agentCap").value.trim() ? ethers.parseUnits($("agentCap").value.trim(), 6) : 0n;
+    const expiry = Math.floor(Date.now()/1000) + 30*24*3600;
+    const win = BigInt(Math.floor(parseFloat($("disputeHours").value || "24") * 3600));
+    const t = new ethers.Contract(TUSD8, ERC20_ABI, signer);
+    const allow = await t.allowance(account, $("escrowAddr").value.trim());
+    if(allow < total){
+      await send(() => t.approve($("escrowAddr").value.trim(), total), "tUSD8 approve (exact amount)");
+    }
+    const e = await escrow();
+    const nextId = await e.nextJobId();
+    await send(() => e.createJob($("worker").value.trim(), $("arbiter").value.trim(), amounts, deadlines, agent, cap, expiry, win), "createJob");
+    $("jobOut").textContent = "Job ID (expected): " + nextId + " — verify on explorer: " + EXPLORER + "/address/" + $("escrowAddr").value.trim();
+    $("jobId").value = nextId.toString();
+  }catch(e){ log("Create FAILED: " + (e.reason || e.message || e)); }
+};
+function jobArgs(){ return [BigInt($("jobId").value || "0"), BigInt($("mIdx").value || "0")]; }
+$("submit").onclick = async () => { const e = await escrow(); await send(() => e.submitMilestone(...jobArgs()), "submitMilestone"); };
+$("approve").onclick = async () => { const e = await escrow(); await send(() => e.approveMilestone(...jobArgs()), "approveMilestone"); };
+$("release").onclick = async () => { const e = await escrow(); await send(() => e.releaseMilestone(...jobArgs()), "releaseMilestone"); };
+$("dispute").onclick = async () => { const e = await escrow(); await send(() => e.disputeMilestone(...jobArgs()), "disputeMilestone"); };
+$("resolvePay").onclick = async () => { const e = await escrow(); await send(() => e.resolveDispute(jobArgs()[0], jobArgs()[1], true), "resolveDispute(pay worker)"); };
+$("resolveRefund").onclick = async () => { const e = await escrow(); await send(() => e.resolveDispute(jobArgs()[0], jobArgs()[1], false), "resolveDispute(refund)"); };
+$("cancel").onclick = async () => { const e = await escrow(); await send(() => e.cancelJob(BigInt($("jobId").value || "0")), "cancelJob"); };
+$("revoke").onclick = async () => { const e = await escrow(); await send(() => e.revokeAgent(BigInt($("jobId").value || "0")), "revokeAgent"); };
+$("view").onclick = async () => {
+  try{
+    const e = await escrow();
+    const id = BigInt($("jobId").value || "0");
+    const j = await e.jobs(id);
+    const ms = await e.getMilestones(id);
+    let s = "Job " + id + "\n payer " + j.payer + "\n worker " + j.worker + "\n arbiter " + j.arbiter +
+      "\n agent " + j.agent + " cap " + ethers.formatUnits(j.agentCap, 6) + " approved " + ethers.formatUnits(j.agentApproved, 6) +
+      " expiry " + new Date(Number(j.agentExpiry)*1000).toISOString() + " revoked " + j.agentRevoked +
+      "\n disputeWindow " + (Number(j.disputeWindow)/3600) + "h deposited " + ethers.formatUnits(j.totalDeposited, 6) +
+      " released " + ethers.formatUnits(j.totalReleased, 6) + " refunded " + ethers.formatUnits(j.totalRefunded, 6) +
+      " cancelled " + j.cancelled + "\n";
+    ms.forEach((m,i)=>{ s += " [" + i + "] " + ethers.formatUnits(m.amount, 6) + " tUSD8, " + STATUS[Number(m.status)] +
+      ", deadline " + new Date(Number(m.deadline)*1000).toISOString() +
+      (Number(m.approvedAt) ? ", approvedAt " + new Date(Number(m.approvedAt)*1000).toISOString() : "") + "\n"; });
+    $("jobView").textContent = s;
+  }catch(e){ log("View FAILED: " + (e.reason || e.message || e)); }
+};
+</script>
+</body>
+</html>
