@@ -1,0 +1,237 @@
+2026-12-10T16:47:40.372Z payer   0x479e544F4Cb3102F64aF47A0891f168A78B9fb43
+2026-12-10T16:47:40.389Z worker  0x844907F79AcEC0bF12d781ea5051F450eB9d98F9
+2026-12-10T16:47:40.389Z arbiter 0x470C58FaC676f292095BB7d73754cF4E087223F2
+2026-12-10T16:47:40.389Z agent   0x30597bC94315d9b65E4611bcac0636b1babAcdC3
+2026-12-10T16:47:41.339Z start: payer tUSD8=5 tQDAY=1.00299995127218
+2026-12-10T16:47:42.108Z [tx] fund worker hash=0xb44e523b891ba41d253479ec29d2b60e667521bcc77b47b8252ac0298197e235
+2026-12-10T16:47:53.067Z [ok] fund worker block=5357452
+2026-12-10T16:47:53.969Z [tx] fund arbiter hash=0xb80cee5c5dc0fc6df461ab6ea996d91f03750fc1ceccde7417e232112de74178
+2026-12-10T16:48:04.791Z [ok] fund arbiter block=5357459
+2026-12-10T16:48:05.574Z [tx] fund agent hash=0x34199d6f2dd2c1166bb05f2ffab9f96660f3361530e08f7993302cef08c78f3b
+2026-12-10T16:48:17.087Z [ok] fund agent block=5357467
+2026-12-10T16:48:18.567Z [tx] register agent hash=0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f nonce=0 gas=214516
+2026-12-10T16:48:18.905Z [tx] register agent broadcast ok (0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f) attempt 1
+2026-12-10T16:48:29.898Z [ok] register agent block=5357477
+2026-12-10T16:48:29.898Z agentId=1
+2026-12-10T16:48:30.770Z [tx] approve 3 tUSD8 (exact) hash=0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187 nonce=5 gas=72751
+2026-12-10T16:48:31.066Z [tx] approve 3 tUSD8 (exact) broadcast ok (0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187) attempt 1
+2026-12-10T16:48:41.964Z [ok] approve 3 tUSD8 (exact) block=5357485
+2026-12-10T16:48:43.277Z [tx] createJob [2, 0.5, 0.5] window=120s cap=3 hash=0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9 nonce=6 gas=530929
+2026-12-10T16:48:43.588Z [tx] createJob [2, 0.5, 0.5] window=120s cap=3 broadcast ok (0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9) attempt 1
+2026-12-10T16:48:54.306Z [ok] createJob [2, 0.5, 0.5] window=120s cap=3 block=5357494
+2026-12-10T16:48:54.306Z jobId=1
+2026-12-10T16:48:55.185Z [tx] worker submit m0 hash=0x212afd3d1161f84874952b50a1f907b2915aae01844b58c138523f881e1b80f2 nonce=0 gas=70527
+2026-12-10T16:48:55.492Z [tx] worker submit m0 broadcast ok (0x212afd3d1161f84874952b50a1f907b2915aae01844b58c138523f881e1b80f2) attempt 1
+2026-12-10T16:49:06.169Z [ok] worker submit m0 block=5357503
+2026-12-10T16:49:07.021Z [tx] agent approve m0 hash=0x6aa8fdaa04c3629374857294183810549f8abee0833037926f8cf3185f68d654 nonce=1 gas=118099
+2026-12-10T16:49:07.266Z [tx] agent approve m0 broadcast ok (0x6aa8fdaa04c3629374857294183810549f8abee0833037926f8cf3185f68d654) attempt 1
+2026-12-10T16:49:28.669Z [ok] agent approve m0 block=5357509
+2026-12-10T16:49:28.891Z [retry] early release m0 simulate attempt 1/8: The contract function "releaseMilestone" reverted with the following reason:
+dispute window open
+2026-12-10T16:50:08.087Z [retry] early release m0 simulate attempt 2/8: The contract function "releaseMilestone" reverted with the following reason:
+dispute window open
+2026-12-10T16:50:48.466Z [retry] early release m0 simulate attempt 3/8: The contract function "releaseMilestone" reverted with the following reason:
+dispute window open
+file:///home/hatch/workspace/hackathons/aevum/demo-viem.mjs:242
+  if (!s.reverted) throw new Error('early release did NOT revert — dispute window not enforced');
+                         ^
+
+Error: early release did NOT revert — dispute window not enforced
+    at file:///home/hatch/workspace/hackathons/aevum/demo-viem.mjs:242:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async step (file:///home/hatch/workspace/hackathons/aevum/demo-viem.mjs:163:15)
+    at async file:///home/hatch/workspace/hackathons/aevum/demo-viem.mjs:239:1
+
+Node.js v24.22.1
+2026-12-10T16:51:54.791Z payer   0x479e544F4Cb3102F64aF47A0891f168A78B9fb43
+2026-12-10T16:51:54.792Z worker  0x844907F79AcEC0bF12d781ea5051F450eB9d98F9
+2026-12-10T16:51:54.793Z arbiter 0x470C58FaC676f292095BB7d73754cF4E087223F2
+2026-12-10T16:51:54.793Z agent   0x30597bC94315d9b65E4611bcac0636b1babAcdC3
+2026-12-10T16:51:55.889Z start: payer tUSD8=2 tQDAY=0.94249985027218
+2026-12-10T16:51:55.890Z [skip] fund-worker already done
+2026-12-10T16:51:55.890Z [skip] fund-arbiter already done
+2026-12-10T16:51:55.890Z [skip] fund-agent already done
+2026-12-10T16:51:55.890Z [skip] register-agent already done
+2026-12-10T16:51:55.890Z agentId=1
+2026-12-10T16:51:55.890Z [skip] approve-tusd8 already done
+2026-12-10T16:51:55.890Z [skip] create-job already done
+2026-12-10T16:51:55.890Z jobId=1
+2026-12-10T16:51:55.890Z [skip] m0-submit already done
+2026-12-10T16:51:55.890Z [skip] m0-approve-agent already done
+2026-12-10T16:51:57.011Z [tx] release m0 -> worker +2 hash=0xe424a52c70edcd133fb6c61fe58385b8630bc235b577263d80cf370c5c0b3b52 nonce=7 gas=169746
+2026-12-10T16:51:57.212Z [tx] release m0 -> worker +2 broadcast ok (0xe424a52c70edcd133fb6c61fe58385b8630bc235b577263d80cf370c5c0b3b52) attempt 1
+2026-12-10T16:52:18.987Z [ok] release m0 -> worker +2 block=5357605
+2026-12-10T16:52:19.997Z [tx] worker submit m1 hash=0x73a380a352211070b0fbd79ab5df449f15dd3fe6fcc5b952d5c6f6a0a1b72612 nonce=1 gas=70543
+2026-12-10T16:52:20.304Z [tx] worker submit m1 broadcast ok (0x73a380a352211070b0fbd79ab5df449f15dd3fe6fcc5b952d5c6f6a0a1b72612) attempt 1
+2026-12-10T16:52:30.927Z [ok] worker submit m1 block=5357612
+2026-12-10T16:52:31.626Z [tx] agent approve m1 hash=0x565512e3498ecaf9a95add424427b73bdb2f4b376aa564882f44a6b1fc34f8b4 nonce=2 gas=95885
+2026-12-10T16:52:31.863Z [tx] agent approve m1 broadcast ok (0x565512e3498ecaf9a95add424427b73bdb2f4b376aa564882f44a6b1fc34f8b4) attempt 1
+2026-12-10T16:52:53.834Z [ok] agent approve m1 block=5357622
+2026-12-10T16:52:54.982Z [tx] payer dispute m1 hash=0x8832d719cc926cf65b2bfe05c2d1a0de36036d4657d98757d3135cd379d7ccc2 nonce=8 gas=48752
+2026-12-10T16:52:55.325Z [tx] payer dispute m1 broadcast ok (0x8832d719cc926cf65b2bfe05c2d1a0de36036d4657d98757d3135cd379d7ccc2) attempt 1
+2026-12-10T16:53:05.965Z [ok] payer dispute m1 block=5357633
+2026-12-10T16:53:06.680Z [tx] arbiter refund m1 -> payer hash=0xd0bb416ec60b069c2485f6d7cbe189c208bb1a7226de51b0783a2a4ec4267233 nonce=0 gas=144683
+2026-12-10T16:53:06.966Z [tx] arbiter refund m1 -> payer broadcast ok (0xd0bb416ec60b069c2485f6d7cbe189c208bb1a7226de51b0783a2a4ec4267233) attempt 1
+2026-12-10T16:53:17.706Z [ok] arbiter refund m1 -> payer block=5357638
+2026-12-10T16:53:18.478Z [tx] worker submit m2 hash=0x3f93fade85d91074ad5c54f7502de80cccd745754f28e51853d65c83e5aae6ce nonce=2 gas=70543
+2026-12-10T16:53:18.722Z [tx] worker submit m2 broadcast ok (0x3f93fade85d91074ad5c54f7502de80cccd745754f28e51853d65c83e5aae6ce) attempt 1
+2026-12-10T16:53:40.072Z [ok] worker submit m2 block=5357645
+2026-12-10T16:53:40.791Z [tx] payer revokeAgent hash=0x0153136b638e20183e4b7afc9520318f029e651cfa7985c38782cb23c5971615 nonce=9 gas=64481
+2026-12-10T16:53:41.032Z [tx] payer revokeAgent broadcast ok (0x0153136b638e20183e4b7afc9520318f029e651cfa7985c38782cb23c5971615) attempt 1
+2026-12-10T16:54:02.784Z [ok] payer revokeAgent block=5357654
+2026-12-10T16:54:03.089Z [simulate] agent approve m2 after revoke reverts: agent revoked
+2026-12-10T16:54:03.665Z [retry] agent approve m2 (on-chain revert evidence) estimateGas attempt 1/6: Execution reverted with reason: agent revoked.
+2026-12-10T16:54:36.869Z [retry] agent approve m2 (on-chain revert evidence) estimateGas attempt 2/6: Execution reverted with reason: agent revoked.
+2026-12-10T16:55:12.027Z [retry] agent approve m2 (on-chain revert evidence) estimateGas attempt 3/6: Execution reverted with reason: agent revoked.
+2026-12-10T16:55:46.374Z [retry] agent approve m2 (on-chain revert evidence) estimateGas attempt 4/6: Execution reverted with reason: agent revoked.
+2026-12-10T16:56:31.901Z [retry] agent approve m2 (on-chain revert evidence) estimateGas attempt 5/6: Execution reverted with reason: agent revoked.
+2026-12-10T16:57:12.175Z [retry] agent approve m2 (on-chain revert evidence) estimateGas attempt 6/6: Execution reverted with reason: agent revoked.
+2026-12-10T16:57:32.230Z [retry] agent approve m2 (on-chain revert evidence) gasPrice attempt 1/6: The request took too long to respond.
+2026-12-10T16:58:14.548Z [tx] agent approve m2 (on-chain revert evidence) hash=0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911 nonce=3 gas=400000
+2026-12-10T16:58:14.876Z [tx] agent approve m2 (on-chain revert evidence) broadcast ok (0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911) attempt 1
+2026-12-10T16:58:58.864Z [tx] agent approve m2 (on-chain revert evidence) broadcast ok (0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911) attempt 2
+2026-12-10T16:59:09.782Z [ok] agent approve m2 (on-chain revert evidence) reverted as expected block=5357716
+2026-12-10T16:59:10.689Z [tx] payer approve m2 hash=0x45c2ce5a8372908e97063f42174dac240cf0d0eade47e26edf9de85af1de6456 nonce=10 gas=75319
+2026-12-10T16:59:10.977Z [tx] payer approve m2 broadcast ok (0x45c2ce5a8372908e97063f42174dac240cf0d0eade47e26edf9de85af1de6456) attempt 1
+2026-12-10T16:59:21.783Z [ok] payer approve m2 block=5357727
+2026-12-10T16:59:22.128Z [simulate] early release m2 reverts: dispute window open
+2026-12-10T16:59:22.465Z waiting dispute window m2: 114s
+2026-12-10T17:01:18.679Z [tx] release m2 -> worker +0.5 hash=0x80a97d6606eb6e1312926ee8b71fa1c68192ddd4d62a3faa00d1fdb5154ff31f nonce=11 gas=125301
+2026-12-10T17:01:18.963Z [tx] release m2 -> worker +0.5 broadcast ok (0x80a97d6606eb6e1312926ee8b71fa1c68192ddd4d62a3faa00d1fdb5154ff31f) attempt 1
+2026-12-10T17:01:30.059Z [ok] release m2 -> worker +0.5 block=5357788
+2026-12-10T17:01:31.168Z [tx] payer giveFeedback +95 hash=0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba nonce=12 gas=360616
+2026-12-10T17:01:31.531Z [tx] payer giveFeedback +95 broadcast ok (0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba) attempt 1
+2026-12-10T17:01:42.163Z [ok] payer giveFeedback +95 block=5357795
+2026-12-10T17:01:43.859Z === DEMO COMPLETE ===
+2026-12-10T17:01:43.860Z {
+  "actors": {
+    "payer": "0x479e544F4Cb3102F64aF47A0891f168A78B9fb43",
+    "worker": "0x844907F79AcEC0bF12d781ea5051F450eB9d98F9",
+    "arbiter": "0x470C58FaC676f292095BB7d73754cF4E087223F2",
+    "agent": "0x30597bC94315d9b65E4611bcac0636b1babAcdC3"
+  },
+  "txs": {
+    "fund-worker": {
+      "hash": "0xb44e523b891ba41d253479ec29d2b60e667521bcc77b47b8252ac0298197e235",
+      "url": "https://explorer-test.qday.info/tx/0xb44e523b891ba41d253479ec29d2b60e667521bcc77b47b8252ac0298197e235"
+    },
+    "fund-arbiter": {
+      "hash": "0xb80cee5c5dc0fc6df461ab6ea996d91f03750fc1ceccde7417e232112de74178",
+      "url": "https://explorer-test.qday.info/tx/0xb80cee5c5dc0fc6df461ab6ea996d91f03750fc1ceccde7417e232112de74178"
+    },
+    "fund-agent": {
+      "hash": "0x34199d6f2dd2c1166bb05f2ffab9f96660f3361530e08f7993302cef08c78f3b",
+      "url": "https://explorer-test.qday.info/tx/0x34199d6f2dd2c1166bb05f2ffab9f96660f3361530e08f7993302cef08c78f3b"
+    },
+    "register-agent": {
+      "hash": "0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f",
+      "url": "https://explorer-test.qday.info/tx/0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f"
+    },
+    "approve-tusd8": {
+      "hash": "0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187",
+      "url": "https://explorer-test.qday.info/tx/0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187"
+    },
+    "create-job": {
+      "hash": "0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9",
+      "url": "https://explorer-test.qday.info/tx/0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9"
+    },
+    "m0-submit": {
+      "hash": "0x212afd3d1161f84874952b50a1f907b2915aae01844b58c138523f881e1b80f2",
+      "url": "https://explorer-test.qday.info/tx/0x212afd3d1161f84874952b50a1f907b2915aae01844b58c138523f881e1b80f2"
+    },
+    "m0-approve-agent": {
+      "hash": "0x6aa8fdaa04c3629374857294183810549f8abee0833037926f8cf3185f68d654",
+      "url": "https://explorer-test.qday.info/tx/0x6aa8fdaa04c3629374857294183810549f8abee0833037926f8cf3185f68d654"
+    },
+    "m0-release": {
+      "hash": "0xe424a52c70edcd133fb6c61fe58385b8630bc235b577263d80cf370c5c0b3b52",
+      "url": "https://explorer-test.qday.info/tx/0xe424a52c70edcd133fb6c61fe58385b8630bc235b577263d80cf370c5c0b3b52"
+    },
+    "m1-submit": {
+      "hash": "0x73a380a352211070b0fbd79ab5df449f15dd3fe6fcc5b952d5c6f6a0a1b72612",
+      "url": "https://explorer-test.qday.info/tx/0x73a380a352211070b0fbd79ab5df449f15dd3fe6fcc5b952d5c6f6a0a1b72612"
+    },
+    "m1-approve-agent": {
+      "hash": "0x565512e3498ecaf9a95add424427b73bdb2f4b376aa564882f44a6b1fc34f8b4",
+      "url": "https://explorer-test.qday.info/tx/0x565512e3498ecaf9a95add424427b73bdb2f4b376aa564882f44a6b1fc34f8b4"
+    },
+    "m1-dispute": {
+      "hash": "0x8832d719cc926cf65b2bfe05c2d1a0de36036d4657d98757d3135cd379d7ccc2",
+      "url": "https://explorer-test.qday.info/tx/0x8832d719cc926cf65b2bfe05c2d1a0de36036d4657d98757d3135cd379d7ccc2"
+    },
+    "m1-resolve-refund": {
+      "hash": "0xd0bb416ec60b069c2485f6d7cbe189c208bb1a7226de51b0783a2a4ec4267233",
+      "url": "https://explorer-test.qday.info/tx/0xd0bb416ec60b069c2485f6d7cbe189c208bb1a7226de51b0783a2a4ec4267233"
+    },
+    "m2-submit": {
+      "hash": "0x3f93fade85d91074ad5c54f7502de80cccd745754f28e51853d65c83e5aae6ce",
+      "url": "https://explorer-test.qday.info/tx/0x3f93fade85d91074ad5c54f7502de80cccd745754f28e51853d65c83e5aae6ce"
+    },
+    "revoke-agent": {
+      "hash": "0x0153136b638e20183e4b7afc9520318f029e651cfa7985c38782cb23c5971615",
+      "url": "https://explorer-test.qday.info/tx/0x0153136b638e20183e4b7afc9520318f029e651cfa7985c38782cb23c5971615"
+    },
+    "m2-agent-approve-revert": {
+      "hash": "0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911",
+      "url": "https://explorer-test.qday.info/tx/0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911"
+    },
+    "m2-approve-payer": {
+      "hash": "0x45c2ce5a8372908e97063f42174dac240cf0d0eade47e26edf9de85af1de6456",
+      "url": "https://explorer-test.qday.info/tx/0x45c2ce5a8372908e97063f42174dac240cf0d0eade47e26edf9de85af1de6456"
+    },
+    "m2-release": {
+      "hash": "0x80a97d6606eb6e1312926ee8b71fa1c68192ddd4d62a3faa00d1fdb5154ff31f",
+      "url": "https://explorer-test.qday.info/tx/0x80a97d6606eb6e1312926ee8b71fa1c68192ddd4d62a3faa00d1fdb5154ff31f"
+    },
+    "feedback": {
+      "hash": "0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba",
+      "url": "https://explorer-test.qday.info/tx/0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba"
+    }
+  },
+  "checks": {
+    "payerTusd8Start": "2",
+    "payerTqdayStart": "0.94249985027218",
+    "m0EarlyRelease": {
+      "reverted": true,
+      "reason": "dispute window open",
+      "evidence": "demo-run.log 2026-12-10T16:49:28-16:50:48Z (3 simulate reverts inside window)"
+    },
+    "m2AgentAfterRevoke": {
+      "reverted": true,
+      "reason": "agent revoked"
+    },
+    "m2EarlyRelease": {
+      "reverted": true,
+      "reason": "dispute window open"
+    },
+    "final": {
+      "escrowTusd8": "0",
+      "workerTusd8": "2.5",
+      "payerTusd8": "2.5",
+      "allowanceLeft": "0",
+      "totalDeposited": "3",
+      "totalReleased": "2.5",
+      "totalRefunded": "0.5",
+      "agentApproved": "2.5",
+      "agentRevoked": true,
+      "milestoneStatuses": [
+        "Released",
+        "Refunded",
+        "Released"
+      ],
+      "feedbackSummary": {
+        "reviews": 1,
+        "mean": 95
+      }
+    }
+  },
+  "jobId": 1,
+  "agentId": 1,
+  "contracts": {
+    "agentRegistry": "0xaddf1d017d3045ee98fe4e04b44f12c26b082d19",
+    "milestoneEscrow": "0xc19aca76aea40887ddf32e1b65ee09a28e568a75",
+    "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "chainId": 44005,
+    "explorer": "https://explorer-test.qday.info"
+  }
+}

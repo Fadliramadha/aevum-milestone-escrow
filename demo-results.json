@@ -1,0 +1,133 @@
+{
+  "actors": {
+    "payer": "0x479e544F4Cb3102F64aF47A0891f168A78B9fb43",
+    "worker": "0x844907F79AcEC0bF12d781ea5051F450eB9d98F9",
+    "arbiter": "0x470C58FaC676f292095BB7d73754cF4E087223F2",
+    "agent": "0x30597bC94315d9b65E4611bcac0636b1babAcdC3"
+  },
+  "txs": {
+    "fund-worker": {
+      "hash": "0xb44e523b891ba41d253479ec29d2b60e667521bcc77b47b8252ac0298197e235",
+      "url": "https://explorer-test.qday.info/tx/0xb44e523b891ba41d253479ec29d2b60e667521bcc77b47b8252ac0298197e235"
+    },
+    "fund-arbiter": {
+      "hash": "0xb80cee5c5dc0fc6df461ab6ea996d91f03750fc1ceccde7417e232112de74178",
+      "url": "https://explorer-test.qday.info/tx/0xb80cee5c5dc0fc6df461ab6ea996d91f03750fc1ceccde7417e232112de74178"
+    },
+    "fund-agent": {
+      "hash": "0x34199d6f2dd2c1166bb05f2ffab9f96660f3361530e08f7993302cef08c78f3b",
+      "url": "https://explorer-test.qday.info/tx/0x34199d6f2dd2c1166bb05f2ffab9f96660f3361530e08f7993302cef08c78f3b"
+    },
+    "register-agent": {
+      "hash": "0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f",
+      "url": "https://explorer-test.qday.info/tx/0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f"
+    },
+    "approve-tusd8": {
+      "hash": "0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187",
+      "url": "https://explorer-test.qday.info/tx/0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187"
+    },
+    "create-job": {
+      "hash": "0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9",
+      "url": "https://explorer-test.qday.info/tx/0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9"
+    },
+    "m0-submit": {
+      "hash": "0x212afd3d1161f84874952b50a1f907b2915aae01844b58c138523f881e1b80f2",
+      "url": "https://explorer-test.qday.info/tx/0x212afd3d1161f84874952b50a1f907b2915aae01844b58c138523f881e1b80f2"
+    },
+    "m0-approve-agent": {
+      "hash": "0x6aa8fdaa04c3629374857294183810549f8abee0833037926f8cf3185f68d654",
+      "url": "https://explorer-test.qday.info/tx/0x6aa8fdaa04c3629374857294183810549f8abee0833037926f8cf3185f68d654"
+    },
+    "m0-release": {
+      "hash": "0xe424a52c70edcd133fb6c61fe58385b8630bc235b577263d80cf370c5c0b3b52",
+      "url": "https://explorer-test.qday.info/tx/0xe424a52c70edcd133fb6c61fe58385b8630bc235b577263d80cf370c5c0b3b52"
+    },
+    "m1-submit": {
+      "hash": "0x73a380a352211070b0fbd79ab5df449f15dd3fe6fcc5b952d5c6f6a0a1b72612",
+      "url": "https://explorer-test.qday.info/tx/0x73a380a352211070b0fbd79ab5df449f15dd3fe6fcc5b952d5c6f6a0a1b72612"
+    },
+    "m1-approve-agent": {
+      "hash": "0x565512e3498ecaf9a95add424427b73bdb2f4b376aa564882f44a6b1fc34f8b4",
+      "url": "https://explorer-test.qday.info/tx/0x565512e3498ecaf9a95add424427b73bdb2f4b376aa564882f44a6b1fc34f8b4"
+    },
+    "m1-dispute": {
+      "hash": "0x8832d719cc926cf65b2bfe05c2d1a0de36036d4657d98757d3135cd379d7ccc2",
+      "url": "https://explorer-test.qday.info/tx/0x8832d719cc926cf65b2bfe05c2d1a0de36036d4657d98757d3135cd379d7ccc2"
+    },
+    "m1-resolve-refund": {
+      "hash": "0xd0bb416ec60b069c2485f6d7cbe189c208bb1a7226de51b0783a2a4ec4267233",
+      "url": "https://explorer-test.qday.info/tx/0xd0bb416ec60b069c2485f6d7cbe189c208bb1a7226de51b0783a2a4ec4267233"
+    },
+    "m2-submit": {
+      "hash": "0x3f93fade85d91074ad5c54f7502de80cccd745754f28e51853d65c83e5aae6ce",
+      "url": "https://explorer-test.qday.info/tx/0x3f93fade85d91074ad5c54f7502de80cccd745754f28e51853d65c83e5aae6ce"
+    },
+    "revoke-agent": {
+      "hash": "0x0153136b638e20183e4b7afc9520318f029e651cfa7985c38782cb23c5971615",
+      "url": "https://explorer-test.qday.info/tx/0x0153136b638e20183e4b7afc9520318f029e651cfa7985c38782cb23c5971615"
+    },
+    "m2-agent-approve-revert": {
+      "hash": "0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911",
+      "url": "https://explorer-test.qday.info/tx/0xc0383feb159100492a8337b80967cc43d4220de1008a321c68d8f5b6a9fb3911"
+    },
+    "m2-approve-payer": {
+      "hash": "0x45c2ce5a8372908e97063f42174dac240cf0d0eade47e26edf9de85af1de6456",
+      "url": "https://explorer-test.qday.info/tx/0x45c2ce5a8372908e97063f42174dac240cf0d0eade47e26edf9de85af1de6456"
+    },
+    "m2-release": {
+      "hash": "0x80a97d6606eb6e1312926ee8b71fa1c68192ddd4d62a3faa00d1fdb5154ff31f",
+      "url": "https://explorer-test.qday.info/tx/0x80a97d6606eb6e1312926ee8b71fa1c68192ddd4d62a3faa00d1fdb5154ff31f"
+    },
+    "feedback": {
+      "hash": "0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba",
+      "url": "https://explorer-test.qday.info/tx/0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba"
+    }
+  },
+  "checks": {
+    "payerTusd8Start": "5",
+    "payerTqdayStart": "1.00299995127218",
+    "m0EarlyRelease": {
+      "reverted": true,
+      "reason": "dispute window open",
+      "evidence": "demo-run.log 2026-12-10T16:49:28-16:50:48Z (3 simulate reverts inside window)"
+    },
+    "m2AgentAfterRevoke": {
+      "reverted": true,
+      "reason": "agent revoked"
+    },
+    "m2EarlyRelease": {
+      "reverted": true,
+      "reason": "dispute window open"
+    },
+    "final": {
+      "escrowTusd8": "0",
+      "workerTusd8": "2.5",
+      "payerTusd8": "2.5",
+      "allowanceLeft": "0",
+      "totalDeposited": "3",
+      "totalReleased": "2.5",
+      "totalRefunded": "0.5",
+      "agentApproved": "2.5",
+      "agentRevoked": true,
+      "milestoneStatuses": [
+        "Released",
+        "Refunded",
+        "Released"
+      ],
+      "feedbackSummary": {
+        "reviews": 1,
+        "mean": 95
+      }
+    },
+    "startNote": "First run 2026-12-10T16:47:41Z; second (resumed) run started at 2 tUSD8 after createJob deposit."
+  },
+  "jobId": 1,
+  "agentId": 1,
+  "contracts": {
+    "agentRegistry": "0xaddf1d017d3045ee98fe4e04b44f12c26b082d19",
+    "milestoneEscrow": "0xc19aca76aea40887ddf32e1b65ee09a28e568a75",
+    "tUSD8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+    "chainId": 44005,
+    "explorer": "https://explorer-test.qday.info"
+  }
+}

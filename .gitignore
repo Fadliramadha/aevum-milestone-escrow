@@ -5,3 +5,11 @@ broadcast/
 node_modules
 node_modules/
 deployments/
+demo-actors.json
+demo-state.json
+deploy-patient.log
+deploy-patient.out
+deploy-patient.sh
+video-frames/
+SUBMIT-PACKET-2026-12-10.md
+SUBMISSION-PACKAGE-2026-12-11.md

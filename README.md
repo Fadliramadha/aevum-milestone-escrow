@@ -214,15 +214,47 @@ docker run -p 8080:80 aevum-milestone-escrow   # open http://localhost:8080
 - Optional: ERC-4337 smart-account payer + EIP-7702 session keys for the agent.
 - Multi-arbiter / arbitration-fee model; per-milestone dispute windows.
 
+## Live deployment + demo evidence (Aevum testnet, chain 44005)
+
+Deployed 2026-12-10 (viem path, `deploy-viem.mjs`):
+
+| Contract | Address | Deploy tx |
+|---|---|---|
+| AgentRegistry | `0xaddf1d017d3045ee98fe4e04b44f12c26b082d19` | `0x7a680ccb805e91b9353a19b6f08c0dafae19244cf235924944d50cdfa8ebc54c` |
+| MilestoneEscrow | `0xc19aca76aea40887ddf32e1b65ee09a28e568a75` | `0x32048bf39f00dea20d6310a5e7faf3bb495cf87c8f6bbdd2a37c514c30b97fe8` |
+| tUSD8 (official) | `0x456569838f1d43009A91ebA4263147Afd7233483` | — |
+
+Full end-to-end demo executed on-chain 2026-12-10 (`demo-viem.mjs`, jobId 1,
+agentId 1; amounts scaled to the 5 tUSD8 faucet balance — job total 3 tUSD8,
+milestones [2, 0.5, 0.5], agent cap 3, dispute window 120 s). Every step is a
+separate verifiable transaction on https://explorer-test.qday.info:
+
+| Step | Tx |
+|---|---|
+| Agent registers (`register`) | `0x053a8428f48e079aa68c8efdf4332cdfb5b27f224569577fbd2e0c84dcb41a3f` |
+| Approve exact 3 tUSD8 | `0xcf11a909ad1f9ba300a5b40e9445e71b0f8cdbafa2dcb32f9bf36b300e666187` |
+| `createJob` | `0x62a2294709c5976e994719ee6f689a5058b4069a5170bec614e5b1de0c619fc9` |
+| m0 submit / agent approve / release | `0x212afd3d…` / `0x6aa8fdaa…` / `0xe424a52c…` (early release reverts: "dispute window open") |
+| m1 submit / agent approve / dispute / arbiter refund | `0x73a380a3…` / `0x565512e3…` / `0x8832d719…` / `0xd0bb416e…` |
+| m2 submit / `revokeAgent` / agent approve **reverts** | `0x3f93fade…` / `0x0153136b…` / `0xc0383feb…` ("agent revoked") |
+| m2 payer approve / release | `0x45c2ce5a…` / `0x80a97d66…` |
+| `giveFeedback` +95 | `0xdecf567611b04acdb329b5ac314cde57567beaaf6cf70c74660648af437c23ba` |
+
+Final state read back from chain: escrow balance **0**, worker paid **2.5**,
+payer refunded **0.5**, allowance left **0**, milestones
+[Released, Refunded, Released], agent approved 2.5 of 3 cap and revoked,
+reputation summary 1 review / mean 95. Machine-readable record:
+`demo-results.json`; terminal log: `demo-run.log`; video: `aevum-demo.mp4`.
+
 ## Submission checklist (DoraHacks — deadline 11 Dec 2026, 08:00 UTC)
 
-- [x] Public GitHub repo (clean code) — **TODO: user pushes this repo to GitHub**
+- [x] Public GitHub repo (clean code)
 - [x] Aevum integration evidence (contracts + ERC-8004-aligned registry)
-- [ ] Live deployment — **TODO: user deploys (step 3 above), then fill in addresses**
+- [x] Live deployment (addresses above)
 - [x] Demo UI + Dockerfile
 - [x] Documentation (this README)
-- [ ] Video pitch/demo — **TODO: record using the demo script above**
-- [ ] Submit on DoraHacks — **TODO: user submits (registration + submit are the user's own action)**
+- [x] Video pitch/demo (`aevum-demo.mp4`, ~3 min, captioned evidence video)
+- [ ] Submit on DoraHacks — **user taps final submit after review**
 
 ## Links
 
